@@ -1,0 +1,217 @@
+/* activities.css: halaman activities */
+
+/* ===== activities ===== */
+/* di activities kotaknya nggak pake garis putus-putus */
+body[data-page="activities"] .dialog {
+  outline: none;
+  background: var(--lime-terang);
+}
+
+/* isi activities disusun dari atas ke bawah */
+.shop {
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* baris atas, isinya papan judul sama ikon kecil */
+.shop-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* papan judul eco-challenge */
+.shop-judul {
+  padding: 4px 28px;
+  background: linear-gradient(#fff, #e4f6bd);
+  border: 4px solid var(--hijau);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 3px #fff, 0 3px 0 var(--hijau-tua);
+}
+
+/* judul di papan, tanpa garis bawah */
+.shop-judul h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.4rem;
+}
+
+/* tab di kiri, panel misi di kanan */
+.shop-body {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* kolom tab kategori */
+.shop-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 140px;
+  flex: none;
+}
+
+/* panel tempat kartu-kartu misi */
+.shop-panel {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: 14px 56px 14px 14px;
+  background: linear-gradient(#f4ffd9, #e4f6bd);
+  border: 4px solid var(--hijau);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #fff, 0 4px 0 var(--hijau-tua);
+}
+
+/* teks info di bawah panel */
+.shop-info {
+  margin: 0;
+  font-weight: 700;
+  color: var(--hijau-tua);
+}
+
+/* kartu misi disusun jadi 2 kolom */
+.misi-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* satu kartu misi */
+.misi-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 10px;
+  background: linear-gradient(#fff, #f6ffe0);
+  border: 3px solid var(--lime-terang);
+  border-radius: 26px;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 #b9d96a;
+}
+
+/* kartu misi yang udah selesai jadi lebih hijau */
+.misi-item.selesai {
+  background: linear-gradient(#e9fbc4, #cdeea0);
+  border-color: var(--hijau);
+}
+
+/* cap selesai di pojok kartu */
+.misi-item.selesai::after {
+  content: "SELESAI";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--pink);
+  background: rgba(255, 255, 255, 0.8);
+  border: 3px double var(--pink);
+  border-radius: 8px;
+}
+
+/* label kategori misi */
+.misi-tag {
+  align-self: flex-start;
+  padding: 2px 12px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background: var(--pink-muda);
+}
+
+/* judul misi */
+.misi-item h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--judul);
+}
+
+/* deskripsi misi */
+.misi-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* baris paling bawah kartu, isinya poin sama tombol selesaikan */
+.misi-bawah {
+  margin-top: auto;
+  padding: 3px 6px 3px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--hijau-tua);
+  background: #fff;
+  border: 2px solid var(--lime-terang);
+  border-radius: 999px;
+}
+
+/* koin dan jumlah poin dibikin sejajar */
+.misi-bawah > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* tombol panah halaman berikutnya, nempel di kanan panel */
+.btn-panah {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  margin-top: -21px;
+}
+
+/* tombol x merah di pojok kotak */
+.btn-tutup {
+  position: absolute;
+  top: -16px;
+  right: -10px;
+  z-index: 3;
+  border-color: #a82020;
+  background: linear-gradient(#ffb0b0 0%, #ff5a5a 50%, #e03030 51%, #f04848 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 4px 0 #7a1414, 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+
+/* layar hp */
+@media (max-width: 700px) {
+  .dialog {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .shop-body {
+    flex-direction: column;
+  }
+
+  .shop-tabs {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .shop-panel {
+    padding: 12px 12px 56px;
+  }
+
+  .misi-list {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-panah {
+    right: 12px;
+    top: auto;
+    bottom: 8px;
+    margin: 0;
+  }
+}

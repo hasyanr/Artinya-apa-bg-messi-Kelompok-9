@@ -1,0 +1,282 @@
+/* about.css: halaman about */
+
+/* ===== about: menu melingkar ===== */
+/* wadah halaman about, posisi menunya diatur manual pake persen */
+.peta {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* jalur titik-titik tempat menu berada */
+.peta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  height: 96%;
+  transform: translate(-50%, -50%);
+  border: 6px dotted #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* lingkaran di tengah buat isi utama */
+.peta-tengah {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  height: 86%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  padding: 0 9%;
+  overflow: auto;
+  background:
+    radial-gradient(circle, #e4f6bd 1.5px, transparent 2px) 0 0 / 20px 20px,
+    #fff;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px var(--lime-terang),
+    0 0 0 5px var(--hijau),
+    0 8px 0 5px var(--hijau-tua),
+    0 16px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* auto di atas dan bawah bikin teks ada di tengah secara vertikal */
+.peta-tengah h1 {
+  margin-top: auto;
+}
+
+/* pasangan margin auto di atas */
+.peta-tengah #dialogTeks {
+  margin-bottom: auto;
+}
+
+/* tombol menu di sekeliling lingkaran */
+.pulau {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  background: none;
+  border: 0;
+}
+
+/* naik dikit pas di-hover */
+.pulau:hover {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+/* posisi di sepanjang jalur */
+.pulau-1 {
+  left: 24.9%;
+  top: 13.2%;
+}
+
+.pulau-2 {
+  left: 11%;
+  top: 50%;
+}
+
+.pulau-3 {
+  left: 24.9%;
+  top: 86.8%;
+}
+
+.pulau-4 {
+  left: 75.1%;
+  top: 13.2%;
+}
+
+.pulau-5 {
+  left: 89%;
+  top: 50%;
+}
+
+.pulau-6 {
+  left: 75.1%;
+  top: 86.8%;
+}
+
+/* label pink di atas awan */
+.pulau-label {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -12px;
+  padding: 3px 18px;
+  font-family: 'Pacifico', cursive;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  background: linear-gradient(#ffc2de 0%, #ff7eb6 50%, #ee5a9c 51%, #ff7eb6 100%);
+  border: 3px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #d9578f, 0 3px 0 #b33a77;
+}
+
+/* awan tempat slot ikon */
+.pulau-awan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 84px;
+  background: linear-gradient(#fff, #e4f6bd);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -6px 0 #cdeea0,
+    0 0 0 2px var(--hijau),
+    0 5px 0 var(--hijau-tua);
+}
+
+/* menu yang lagi aktif labelnya jadi kuning */
+.pulau.aktif .pulau-label {
+  color: #5a4a00;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: linear-gradient(#fffbc4 0%, #ffe45a 50%, #f2c91c 51%, #ffdd3c 100%);
+  box-shadow: 0 0 0 2px #c9a800, 0 3px 0 #9a8000;
+}
+
+/* awan menu aktif ikut kuning */
+.pulau.aktif .pulau-awan {
+  background: linear-gradient(#fffbc4, #fff);
+  box-shadow:
+    inset 0 -6px 0 #ffe45a,
+    0 0 0 3px #e0b800,
+    0 5px 0 #9a8000;
+}
+
+
+
+/* ===== layar kecil ===== */
+/* layar sedang, about jadi tersusun ke bawah */
+@media (max-width: 900px) {
+  .peta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 14px;
+    overflow: auto;
+  }
+
+  .peta::before {
+    display: none;
+  }
+
+  .peta-tengah {
+    position: static;
+    order: -1;
+    width: 100%;
+    height: auto;
+    min-height: 260px;
+    padding: 18px 22px;
+    transform: none;
+    border-radius: 30px;
+  }
+
+  .pulau,
+  .pulau:hover {
+    position: static;
+    transform: none;
+  }
+}
+
+
+/* ===== kartu artikel/berita dan popup baca ===== */
+/* isi di kartu dipotong 3 baris, selengkapnya ada di popup */
+.cuplikan {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-baca {
+  margin-top: 4px;
+}
+
+/* latar popup baca dibikin agak gelap */
+#modalBaca {
+  background: rgba(10, 25, 5, 0.6);
+}
+
+/* kotak popup: 80% lebar dan tinggi layar */
+.modal-kotak.modal-baca {
+  display: flex;
+  flex-direction: column;
+  width: min(80vw, 1000px);
+  height: 80vh;
+  animation: baca-muncul 0.18s ease-out;
+}
+
+@keyframes baca-muncul {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.baca-isi {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 26px clamp(18px, 5vw, 56px) 30px;
+  background:
+    radial-gradient(circle, #e4f6bd 1.5px, transparent 2px) 0 0 / 20px 20px,
+    #fff;
+  border: 4px solid #d9f08f;
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.baca-isi h2 {
+  margin: 8px 0 2px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.35;
+  color: var(--judul);
+  text-shadow: 0 2px 0 var(--lime-terang);
+}
+
+.baca-tgl {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 800;
+  color: var(--hijau-tua);
+}
+
+.baca-gambar {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 0 auto 16px;
+  border: 4px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--lime-terang), 0 3px 0 #b9d96a;
+}
+
+.baca-teks {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+@media (max-width: 700px) {
+  .modal-kotak.modal-baca {
+    width: 94vw;
+    height: 88vh;
+  }
+}
+

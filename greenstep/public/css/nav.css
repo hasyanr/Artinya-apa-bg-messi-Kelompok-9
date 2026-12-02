@@ -1,0 +1,87 @@
+.topbar-kanan {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-auth-form {
+  margin: 0;
+}
+
+.nav-auth {
+  white-space: nowrap;
+}
+
+/* popup */
+.modal-gs {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(47, 106, 18, 0.45);
+}
+
+.modal-gs[hidden] {
+  display: none;
+}
+
+.modal-kotak {
+  width: min(400px, 100%);
+  filter: drop-shadow(0 8px 0 rgba(47, 106, 18, 0.35));
+}
+
+.modal-isi {
+  padding: 22px 24px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle, #e4f6bd 1.5px, transparent 2px) 0 0 / 20px 20px,
+    #fff;
+  border: 4px solid #d9f08f;
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.modal-isi h2 {
+  margin: 0 0 8px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--judul);
+  text-shadow: 0 2px 0 var(--lime-terang);
+}
+
+.modal-isi p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: var(--teks);
+}
+
+.modal-aksi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-aksi .btn {
+  text-align: center;
+}
+
+.modal-nanti {
+  margin-top: 14px;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--hijau-tua);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}

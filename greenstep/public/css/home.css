@@ -1,0 +1,217 @@
+/* home.css: halaman home */
+
+/* barisan tombol ikon di home */
+.tiles {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* satu tombol ikon, bentuknya kartu mengkilap */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--teks);
+  background: linear-gradient(#fff, #e4f6bd);
+  border: 3px solid var(--hijau);
+  border-radius: 16px;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 var(--hijau-tua);
+}
+
+/* ukuran slot ikon di dalam tile */
+.tile .ph {
+  width: 64px;
+  height: 64px;
+}
+
+/* naik dikit pas di-hover */
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+/* tile yang lagi dibuka jadi kuning */
+.tile.aktif {
+  background: linear-gradient(#fffbc4, #ffe45a);
+  border-color: #c9a800;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 #9a8000;
+}
+
+
+/* judul besar dan tombol ada di tengah layar */
+.intro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+}
+
+/* huruf putih dengan garis hijau tebal, kayak stiker */
+.judul-besar {
+  margin: 0;
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  line-height: 1.1;
+  color: #fff;
+  -webkit-text-stroke: 12px var(--hijau);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--hijau-tua), 0 14px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* tombol utama dibikin lebih gede */
+.btn-besar {
+  font-size: 1.5rem;
+  padding: 16px 44px;
+  border-radius: 18px;
+}
+
+/* window isi home, ada di tengah layar dan ukurannya nggak penuh */
+.isi-home {
+  width: min(860px, 100%);
+  height: min(560px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* teks di dalam window rata tengah */
+.isi-home .dialog-teks {
+  text-align: center;
+}
+
+/* daftar poin tetap rata kiri, tapi blok daftarnya ada di tengah */
+.isi-home ul {
+  display: inline-block;
+  text-align: left;
+}
+
+
+
+/* layar hp */
+@media (max-width: 700px) {
+  .dialog {
+    flex-direction: column;
+    padding: 16px;
+  }
+}
+
+/* ===== intro home: judul beranimasi ===== */
+.intro {
+  position: relative;
+  isolation: isolate;
+}
+
+/* sinar matahari yang pelan-pelan berputar di belakang judul */
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(110vmin, 900px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.4) 0 8deg, rgba(255, 255, 255, 0) 8deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 68%);
+  mask: radial-gradient(circle, #000 10%, transparent 68%);
+  animation: gs-putar 40s linear infinite;
+}
+@keyframes gs-putar { to { rotate: 360deg; } }
+
+.judul-besar { position: relative; z-index: 1; }
+
+/* tiap huruf: warna beda-beda biar pop */
+.huruf {
+  display: inline-block;
+  opacity: 0;
+  margin-right: 0.02em;
+  color: #fff;
+  -webkit-text-stroke: 8px var(--c, var(--hijau));
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--cd, var(--hijau-tua)), 0 14px 16px rgba(0, 0, 0, 0.3);
+}
+.huruf:nth-child(4n + 1) { --c: #5fb11b; --cd: #2f6a12; --r: -14deg; --tilt: 3deg; }
+.huruf:nth-child(4n + 2) { --c: #38b6ee; --cd: #1a6fa0; --r: 10deg;  --tilt: -3deg; }
+.huruf:nth-child(4n + 3) { --c: #ff7eb6; --cd: #b33a77; --r: -8deg;  --tilt: 3deg; }
+.huruf:nth-child(4n + 4) { --c: #f2b705; --cd: #9a6a00; --r: 12deg;  --tilt: -3deg; }
+
+/* urutan: naik dari bawah -> (judul membesar) -> berkilau -> melayang pelan terus */
+.intro.mainkan .huruf {
+  animation:
+    gs-naik 0.9s cubic-bezier(0.22, 1.25, 0.4, 1) calc(var(--i) * 0.07s) both,
+    gs-melayang 3s ease-in-out calc(2.4s + var(--i) * 0.12s) infinite,
+    gs-kilau 5s ease-in-out calc(1.5s + var(--i) * 0.07s) infinite;
+}
+.intro.mainkan .judul-besar {
+  animation: gs-pop 0.7s ease-out 1.45s;
+}
+.intro.mainkan .btn-besar {
+  animation:
+    gs-tombol-masuk 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) 1.9s backwards,
+    gs-denyut 2.4s ease-in-out 2.6s infinite;
+}
+
+@keyframes gs-naik {
+  0%   { opacity: 0; transform: translateY(100vh) rotate(var(--r)) scale(0.6); }
+  12%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes gs-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  70%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes gs-kilau {
+  0%, 16%, 100% { filter: none; }
+  7% { filter: brightness(1.5) drop-shadow(0 0 14px #fff6a8); }
+}
+@keyframes gs-melayang {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-10px) rotate(var(--tilt)); }
+}
+@keyframes gs-tombol-masuk {
+  from { opacity: 0; transform: translateY(40px) scale(0.6); }
+}
+@keyframes gs-denyut {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.15); }
+}
+
+/* semburan clover dan kilau */
+.semanggi,
+.kilau {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  animation: gs-sembur 1.7s ease-out forwards;
+}
+.semanggi { width: calc(46px * var(--s)); margin: -23px 0 0 -23px; }
+.kilau  { font-size: calc(28px * var(--s)); line-height: 1; margin: -14px 0 0 -14px; }
+@keyframes gs-sembur {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0) scale(0); }
+  15%  { opacity: 1; }
+  65%  { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 130px)) rotate(var(--rot)) scale(0.8); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .intro.mainkan .huruf,
+  .intro.mainkan .judul-besar,
+  .intro.mainkan .btn-besar,
+  .intro::before { animation: none; }
+  .huruf { opacity: 1; }
+}
